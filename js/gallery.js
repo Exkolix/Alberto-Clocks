@@ -5,7 +5,7 @@ window.AW = window.AW || {};
 
 AW.gallery = (function () {
   function init() {
-    var $items = $('#galGrid .gal-item'), $v = $('#galViewer'), $img = $('#galImg'), $count = $('#galCount');
+    var $items = $('.gal-grid .gal-item'), $v = $('#galViewer'), $img = $('#galImg'), $count = $('#galCount');
     if (!$items.length || !$v.length) return;
     var i = 0, opener = null, startX = null;
 

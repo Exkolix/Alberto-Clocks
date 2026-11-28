@@ -86,20 +86,20 @@ const C = {
 Object.entries(C).forEach(([k, [id, bg]]) => out(`collections/${k}.svg`, svg(800, 1000, watch({ cx: 400, cy: 520, r: 250, ...W[id] }), bg)));
 
 // Gallery teaser: three crops
-// Gallery wall (masonry): photos of different heights, like a real photo feed. [file, width, height, watch, background, size, x, y] (x/y = watch centre as a share of the frame)
+// Gallery wall (designed 12-tile preset, see css/gallery.css): g1-g12 are cut to the tile shapes (wide, tall, square). g13/g14 are unused. [file, width, height, watch, background, size, x, y] (x/y = watch centre as a share of the frame)
 [
-  ['g1', 800, 1000, 'regent-perpetual', ['#3a2f26', '#0e0b09'], .5, .62, .56],
-  ['g2', 800, 800, 'sovereign-skeleton', ['#2a2f36', '#0a0b0d'], .36, .4, .5],
-  ['g3', 800, 1200, 'abyss-diver-300', ['#10303f', '#040709'], .4, .52, .56],
-  ['g4', 800, 900, 'monarch-tourbillon', ['#1d2430', '#07090c'], .4, .5, .5],
-  ['g5', 800, 1100, 'aviator-mk-ii', ['#33281d', '#0c0907'], .34, .47, .5],
-  ['g6', 800, 1000, 'heritage-1962-chronograph', ['#2e2418', '#0b0907'], .36, .5, .52],
-  ['g7', 800, 1300, 'pulse-pro-titanium', ['#1c2630', '#06090c'], .4, .57, .46],
-  ['g8', 800, 800, 'deco-dress-1938', ['#33302a', '#0b0a09'], .42, .45, .55],
-  ['g9', 800, 1100, 'velocity-racer', ['#2a1a18', '#0a0707'], .33, .52, .5],
-  ['g10', 800, 900, 'solar-trail', ['#26301f', '#080a07'], .4, .48, .52],
-  ['g11', 800, 1200, 'nova-lite', ['#2c2a28', '#0f0f0f'], .38, .5, .55],
-  ['g12', 800, 1000, 'pulse-one', ['#18222b', '#05080a'], .36, .5, .5],
+  ['g1', 1050, 900, 'regent-perpetual', ['#3a2f26', '#0e0b09'], 0.46, 0.5, 0.5],
+  ['g2', 1000, 600, 'sovereign-skeleton', ['#2a2f36', '#0a0b0d'], 0.42, 0.5, 0.5],
+  ['g3', 1000, 600, 'abyss-diver-300', ['#10303f', '#040709'], 0.42, 0.5, 0.5],
+  ['g4', 600, 1200, 'monarch-tourbillon', ['#1d2430', '#07090c'], 0.42, 0.5, 0.5],
+  ['g5', 900, 600, 'aviator-mk-ii', ['#33281d', '#0c0907'], 0.42, 0.5, 0.5],
+  ['g6', 600, 1200, 'heritage-1962-chronograph', ['#2e2418', '#0b0907'], 0.42, 0.5, 0.5],
+  ['g7', 900, 600, 'pulse-pro-titanium', ['#1c2630', '#06090c'], 0.42, 0.5, 0.5],
+  ['g8', 900, 600, 'deco-dress-1938', ['#33302a', '#0b0a09'], 0.42, 0.5, 0.5],
+  ['g9', 1000, 1200, 'velocity-racer', ['#2a1a18', '#0a0707'], 0.4, 0.5, 0.5],
+  ['g10', 1400, 600, 'solar-trail', ['#26301f', '#080a07'], 0.42, 0.5, 0.5],
+  ['g11', 1000, 750, 'nova-lite', ['#2c2a28', '#0f0f0f'], 0.42, 0.5, 0.5],
+  ['g12', 800, 800, 'pulse-one', ['#18222b', '#05080a'], 0.4, 0.5, 0.5],
   ['g13', 800, 850, 'monarch-tourbillon', ['#2b2118', '#0a0806'], .45, .6, .5],
   ['g14', 800, 1150, 'heritage-1962-chronograph', ['#1f2b2c', '#060909'], .34, .46, .52]
 ].forEach(([f, w, h, k, bg, sz, x, y]) => out(`gallery/${f}.svg`, svg(w, h, watch({ cx: w * x, cy: h * y, r: Math.min(w, h) * sz, ...W[k] }), bg)));

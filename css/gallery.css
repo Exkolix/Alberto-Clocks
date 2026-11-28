@@ -1,14 +1,31 @@
 /* ==========================================================
    GALLERY SCREEN  (owner: Obash)
-   Black wall of 5-tile blocks + a full-screen photo viewer.
+   Black wall: a designed 12-tile preset (wide, tall, square) + a full-screen photo viewer.
    ========================================================== */
 .gal-section { padding-top: clamp(2.2rem, 4vw, 3.6rem); }
 .gal-section .wrap { max-width: 1320px; }
 
-/* ---------- Masonry wall: columns of photos, each keeping its own shape ---------- */
-.gal-grid { columns: 3; column-gap: clamp(.5rem, 1vw, .9rem); }
-.gal-item { position: relative; display: block; overflow: hidden; margin: 0 0 clamp(.5rem, 1vw, .9rem); break-inside: avoid; border-radius: var(--radius); background: var(--c-charcoal); cursor: zoom-in; }
-.gal-item img { display: block; width: 100%; height: auto; transition: transform .9s var(--ease), filter .5s var(--ease); }
+/* ---------- The wall: a designed preset of 12 tiles on a 12-column x 18-row grid ----------
+   Each block (<div class="gal-grid">) holds 12 photos. Tile shapes are fixed (wide, tall, square) and every photo is cropped to fill its tile.
+   More photos: copy the whole block and the preset repeats; "gal-grid--flip" mirrors it. A block with fewer than 12 photos leaves gaps. */
+.gal-grid { --g: clamp(.5rem, 1vw, .9rem); display: grid; gap: var(--g); grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: repeat(18, minmax(0, 1fr)); aspect-ratio: 12 / 18; }
+.gal-grid + .gal-grid { margin-top: var(--g); }
+.gal-grid--flip { direction: rtl; }
+/* grid-area: first row / first column / rows to span / columns to span */
+.gal-grid > :nth-child(12n + 1)  { grid-area: 1 / 1 / span 6 / span 7; }      /* big */
+.gal-grid > :nth-child(12n + 2)  { grid-area: 1 / 8 / span 3 / span 5; }      /* wide */
+.gal-grid > :nth-child(12n + 3)  { grid-area: 4 / 8 / span 3 / span 5; }      /* wide */
+.gal-grid > :nth-child(12n + 4)  { grid-area: 7 / 1 / span 6 / span 3; }      /* tall */
+.gal-grid > :nth-child(12n + 5)  { grid-area: 7 / 4 / span 4 / span 6; }      /* wide */
+.gal-grid > :nth-child(12n + 6)  { grid-area: 7 / 10 / span 6 / span 3; }     /* tall */
+.gal-grid > :nth-child(12n + 7)  { grid-area: 11 / 4 / span 2 / span 3; }     /* small wide */
+.gal-grid > :nth-child(12n + 8)  { grid-area: 11 / 7 / span 2 / span 3; }     /* small wide */
+.gal-grid > :nth-child(12n + 9)  { grid-area: 13 / 1 / span 6 / span 5; }     /* tall-ish */
+.gal-grid > :nth-child(12n + 10) { grid-area: 13 / 6 / span 3 / span 7; }     /* panorama */
+.gal-grid > :nth-child(12n + 11) { grid-area: 16 / 6 / span 3 / span 4; }     /* wide */
+.gal-grid > :nth-child(12n)      { grid-area: 16 / 10 / span 3 / span 3; }    /* square */
+.gal-item { position: relative; display: block; direction: ltr; overflow: hidden; min-width: 0; border-radius: var(--radius); background: var(--c-charcoal); cursor: zoom-in; }
+.gal-item img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .9s var(--ease), filter .5s var(--ease); }
 .gal-item::after { content: ''; position: absolute; inset: 0; border: 1px solid transparent; border-radius: var(--radius); background: linear-gradient(to top, rgba(0, 0, 0, .5), rgba(0, 0, 0, 0) 45%); opacity: 0; transition: opacity .4s var(--ease), border-color .4s var(--ease); pointer-events: none; }
 .gal-item:hover::after, .gal-item:focus-visible::after { opacity: 1; border-color: var(--c-gold); }
 .gal-item:hover img { transform: scale(1.04); }
@@ -31,9 +48,13 @@
 .gal-count { position: absolute; bottom: 1.2rem; left: 0; right: 0; margin: 0; text-align: center; font-size: .7rem; font-weight: 500; letter-spacing: .3em; color: var(--c-gold); }
 @keyframes gal-fade { from { opacity: 0; } }
 
-/* ---------- Tablet and phone: fewer columns (the viewer's arrows sit at the bottom on phones) ---------- */
-@media (max-width: 991.98px) { .gal-grid { columns: 2; } }
+/* ---------- Phone: 2 columns, wide tiles run full width, the rest sit in pairs (the viewer's arrows sit at the bottom) ---------- */
 @media (max-width: 767.98px) {
+  .gal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(20, minmax(0, 1fr)); aspect-ratio: 2 / 12; }
+  .gal-grid > :nth-child(n) { grid-area: auto; grid-column: auto; grid-row: span 3; }
+  .gal-grid > :nth-child(12n + 2), .gal-grid > :nth-child(12n + 5), .gal-grid > :nth-child(12n + 8) { grid-column: 1 / -1; grid-row: span 2; }
+  .gal-grid > :nth-child(12n + 1) { grid-column: 1 / -1; grid-row: span 3; }
+  .gal-grid > :nth-child(12n + 11), .gal-grid > :nth-child(12n) { grid-row: span 2; }
   .gal-nav { top: auto; bottom: .5rem; transform: none; }
   .gal-prev { left: 1rem; } .gal-next { right: 1rem; }
 }
