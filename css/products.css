@@ -74,17 +74,23 @@
 .prod-empty { grid-column: 1 / -1; padding: 3rem 0; color: var(--c-muted-dark); }
 .prod-empty .link-line { display: inline-flex; margin-top: 1.2rem; padding: 0; background: none; border: 0; font: inherit; font-weight: 500; cursor: pointer; }
 
-/* ---------- Tablet and phone ---------- */
+/* ---------- Tablet and phone ----------
+   The Filters bar stays pinned under the header while you scroll. Opening it drops a panel over the page (nothing jumps),
+   and "Show N pieces" closes the panel again. */
+.pf-apply { display: none; }
+.pf-active { margin-left: .5rem; color: var(--c-gold); }
 @media (max-width: 991.98px) {
-  .prod-layout { grid-template-columns: minmax(0, 1fr); gap: 1.4rem; }
-  .pf { position: static; }
-  .pf-toggle { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: .95rem 1.1rem; background: rgba(255, 255, 255, .03); color: var(--c-white); border: 1px solid rgba(255, 255, 255, .18); border-radius: var(--radius); font-size: .72rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; cursor: pointer; transition: border-color var(--dur-fast), color var(--dur-fast); }
+  .prod-layout { display: block; }
+  .pf { position: sticky; top: var(--header-h); z-index: 30; margin: 0 calc(var(--gutter) * -1) 1.4rem; padding: .7rem var(--gutter); background: var(--c-charcoal); border-bottom: 1px solid rgba(255, 255, 255, .1); }
+  .pf-toggle { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: .9rem 1.1rem; background: rgba(255, 255, 255, .03); color: var(--c-white); border: 1px solid rgba(255, 255, 255, .18); border-radius: var(--radius); font-size: .72rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; cursor: pointer; transition: border-color var(--dur-fast), color var(--dur-fast); }
   .pf-toggle:hover, .pf-toggle[aria-expanded="true"] { border-color: var(--c-gold); color: var(--c-gold); }
   .pf-toggle svg { width: 12px; height: 12px; transition: transform .35s var(--ease); }
   .pf-toggle[aria-expanded="true"] svg { transform: rotate(45deg); }
-  .pf-body { padding-top: 1.6rem; }
+  .pf-body { position: absolute; left: 0; right: 0; top: 100%; padding: 1.4rem var(--gutter) 0; background: var(--c-charcoal); border-bottom: 1px solid var(--c-line-dark); max-height: calc(100vh - var(--header-h) - 5rem); max-height: calc(100dvh - var(--header-h) - 5rem); overflow-y: auto; overscroll-behavior: contain; }
   .pf-title { display: none; }
   .pf-head { justify-content: flex-end; }
+  .pf-apply { display: block; position: sticky; bottom: 0; width: 100%; margin-top: .4rem; padding: 1rem; border-radius: var(--radius); box-shadow: 0 -14px 14px var(--c-charcoal); }
+  .pf-body .pf-group--last { border-bottom: 0; margin-bottom: 1rem; padding-bottom: 0; }
   .prod-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 /* on desktop the filters are always open, whatever Bootstrap's collapse says */

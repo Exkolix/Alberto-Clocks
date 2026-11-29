@@ -21,6 +21,7 @@ AW.popup = (function () {
       $('#wmMove').text(w.movement);
       $('#wmCase').text(w.case);
       $('#wmWater').text(w.water);
+      $('.wm-cta span').text('Enquire about this ' + (w.type === 'clock' ? 'clock' : 'watch'));
       modal = modal || new bootstrap.Modal(document.getElementById('watchModal'));
       modal.show();
     });

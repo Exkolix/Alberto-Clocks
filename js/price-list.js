@@ -72,7 +72,7 @@ AW.priceList = (function () {
           });
         }
 
-        $('#plCount').text(list.length + (list.length === 1 ? ' watch' : ' watches'));
+        $('#plCount').text(list.length + (list.length === 1 ? ' piece' : ' pieces'));
         try {
           var parts = []; if (line !== 'all') parts.push('line=' + line); if (q) parts.push('q=' + encodeURIComponent(q));
           var h = '#/price-list' + (parts.length ? '?' + parts.join('&') : '');
@@ -86,7 +86,7 @@ AW.priceList = (function () {
         function draw() {
           $body.html(list.length
             ? list.map(row).join('')
-            : '<tr class="pl-empty"><td colspan="7"><p>No watches match' + (q ? ' “' + esc(q) + '”' : ' this search') + '.</p><button class="link-line" type="button" data-reset>Show all watches</button></td></tr>');
+            : '<tr class="pl-empty"><td colspan="7"><p>Nothing matches' + (q ? ' “' + esc(q) + '”' : ' this search') + '.</p><button class="link-line" type="button" data-reset>Show everything</button></td></tr>');
           $table.removeClass('is-swap');
         }
         clearTimeout(timer);

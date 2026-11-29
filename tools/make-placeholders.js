@@ -76,6 +76,57 @@ const W = {
 };
 Object.entries(W).forEach(([id, o]) => out(`watches/${id}.svg`, svg(800, 1000, watch({ cx: 400, cy: 500, r: 230, ...o }))));
 
+// Clocks (one per collection). Same dark-room style as the watches, drawn as simple standing clocks.
+function dial(cx, cy, r, face, ink, accent) {
+  let s = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${face}"/>`;
+  for (let i = 0; i < 60; i++) {
+    const a = (i / 60) * Math.PI * 2, big = i % 5 === 0, r1 = r * 0.92, r2 = r * (big ? 0.8 : 0.86);
+    s += `<line x1="${cx + Math.sin(a) * r1}" y1="${cy - Math.cos(a) * r1}" x2="${cx + Math.sin(a) * r2}" y2="${cy - Math.cos(a) * r2}" stroke="${ink}" stroke-width="${r * (big ? 0.03 : 0.01)}"/>`;
+  }
+  s += `<line x1="${cx}" y1="${cy}" x2="${cx - r * 0.4}" y2="${cy - r * 0.23}" stroke="${ink}" stroke-width="${r * 0.045}" stroke-linecap="round"/>`;
+  s += `<line x1="${cx}" y1="${cy}" x2="${cx + r * 0.22}" y2="${cy - r * 0.66}" stroke="${ink}" stroke-width="${r * 0.03}" stroke-linecap="round"/>`;
+  s += `<circle cx="${cx}" cy="${cy}" r="${r * 0.04}" fill="${accent}"/>`;
+  return s;
+}
+const clocks = {
+  // walnut mantel clock: arched case, brass bezel, feet
+  'heritage-mantel-1952': svg(800, 1000,
+    `<ellipse cx="400" cy="860" rx="300" ry="26" fill="#000" opacity=".4" filter="url(#blur)"/>` +
+    `<rect x="170" y="790" width="460" height="50" rx="8" fill="#3a2515"/>` +
+    `<path d="M200 800V470a200 200 0 0 1 400 0V800z" fill="#5a3a22"/>` +
+    `<path d="M200 800V470a200 200 0 0 1 400 0V800z" fill="url(#sheen)" opacity=".4"/>` +
+    `<path d="M236 780V480a164 164 0 0 1 328 0V780z" fill="#2c1b10" opacity=".55"/>` +
+    `<circle cx="400" cy="470" r="150" fill="#b88a4a"/><circle cx="400" cy="470" r="150" fill="url(#sheen)" opacity=".5"/>` +
+    dial(400, 470, 134, '#e9e4d6', '#2a2118', '#b88a4a') +
+    `<rect x="300" y="660" width="200" height="90" rx="6" fill="#241509" opacity=".7"/>` +
+    `<line x1="400" y1="668" x2="400" y2="742" stroke="#b88a4a" stroke-width="3"/>` +
+    `<circle cx="400" cy="708" r="14" fill="#b88a4a"/>` +
+    `<rect x="190" y="838" width="50" height="22" rx="6" fill="#241509"/><rect x="560" y="838" width="50" height="22" rx="6" fill="#241509"/>` +
+    `<path d="M280 320a150 150 0 0 1 90-90" fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="8" stroke-linecap="round"/>`,
+    ['#4a3a2a', '#1a130d']),
+  // polished brass table clock: round drum on a slim stand
+  'atelier-table-clock': svg(800, 1000,
+    `<ellipse cx="400" cy="840" rx="250" ry="24" fill="#000" opacity=".45" filter="url(#blur)"/>` +
+    `<path d="M310 830L350 700h100l40 130z" fill="#8c6a35"/><path d="M310 830L350 700h100l40 130z" fill="url(#sheen)" opacity=".4"/>` +
+    `<rect x="270" y="820" width="260" height="26" rx="10" fill="#b88a4a"/>` +
+    `<circle cx="400" cy="480" r="262" fill="#b88a4a"/><circle cx="400" cy="480" r="262" fill="url(#sheen)" opacity=".6"/>` +
+    `<circle cx="400" cy="480" r="226" fill="#0b0b0b" opacity=".35"/>` +
+    dial(400, 480, 212, '#f2ead8', '#222', '#C9A25A') +
+    `<path d="M240 330A200 200 0 0 1 330 262" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="9" stroke-linecap="round"/>`,
+    ['#33383f', '#0c0d10']),
+  // smart desk clock: aluminium slab, glowing display, charging dock
+  'nova-desk-clock': svg(800, 1000,
+    `<ellipse cx="400" cy="800" rx="290" ry="26" fill="#000" opacity=".45" filter="url(#blur)"/>` +
+    `<rect x="120" y="360" width="560" height="320" rx="46" fill="#c0b7a8"/><rect x="120" y="360" width="560" height="320" rx="46" fill="url(#sheen)" opacity=".5"/>` +
+    `<rect x="150" y="390" width="500" height="260" rx="30" fill="#050505"/>` +
+    `<text x="400" y="560" fill="#fff" font-family="Arial,sans-serif" font-size="150" font-weight="300" text-anchor="middle" letter-spacing="6">10:10</text>` +
+    `<path d="M200 440h120" stroke="#7FA3B8" stroke-width="8" stroke-linecap="round"/><circle cx="600" cy="440" r="10" fill="#C9A25A"/>` +
+    `<rect x="260" y="690" width="280" height="44" rx="20" fill="#9a9184"/><rect x="260" y="690" width="280" height="44" rx="20" fill="url(#sheen)" opacity=".4"/>` +
+    `<path d="M150 405a30 30 0 0 1 60-12" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="6" stroke-linecap="round"/>`,
+    ['#2b3238', '#0b0d10'])
+};
+Object.entries(clocks).forEach(([id, art]) => out(`watches/${id}.svg`, art));
+
 // Collection cards (tall) in four moods
 const C = {
   vintage: ['heritage-1962-chronograph', ['#4a3a2a', '#1a130d']],

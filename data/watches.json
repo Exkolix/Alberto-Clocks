@@ -16,11 +16,40 @@
       "line": "Sensors and screens, made slim."
     }
   ],
+  "technologies": [
+    {
+      "id": "mechanical",
+      "name": "Mechanical",
+      "line": "Wound by hand, driven by a spring."
+    },
+    {
+      "id": "automatic",
+      "name": "Automatic",
+      "line": "Winds itself as you move."
+    },
+    {
+      "id": "quartz",
+      "name": "Quartz",
+      "line": "A crystal keeps the time."
+    },
+    {
+      "id": "solar",
+      "name": "Solar",
+      "line": "Charged by light."
+    },
+    {
+      "id": "smart",
+      "name": "Smart Sensors",
+      "line": "Sensors, a screen and your phone."
+    }
+  ],
   "watches": [
     {
       "id": "heritage-1962-chronograph",
       "name": "Heritage 1962 Chronograph",
       "lineup": "vintage",
+      "type": "watch",
+      "technology": "mechanical",
       "price": 2450,
       "featured": true,
       "description": "A restored chronograph with a cream dial and a warm gilt case. Serviced and tested in our workshop.",
@@ -34,6 +63,8 @@
       "id": "aviator-mk-ii",
       "name": "Aviator Mk II",
       "lineup": "vintage",
+      "type": "watch",
+      "technology": "mechanical",
       "price": 1980,
       "featured": false,
       "description": "A pilot-style field watch with a matte green dial and a large crown for gloved hands.",
@@ -47,6 +78,8 @@
       "id": "deco-dress-1938",
       "name": "Deco Dress 1938",
       "lineup": "vintage",
+      "type": "watch",
+      "technology": "mechanical",
       "price": 3150,
       "featured": false,
       "description": "A slim dress watch with a pale dial and gold hands. Original style, fully restored movement.",
@@ -60,6 +93,8 @@
       "id": "monarch-tourbillon",
       "name": "Monarch Tourbillon",
       "lineup": "luxury",
+      "type": "watch",
+      "technology": "mechanical",
       "price": 48500,
       "featured": true,
       "description": "A hand-finished tourbillon with a midnight dial. Made in a small series and signed on the case back.",
@@ -73,6 +108,8 @@
       "id": "regent-perpetual",
       "name": "Regent Perpetual",
       "lineup": "luxury",
+      "type": "watch",
+      "technology": "automatic",
       "price": 27900,
       "featured": true,
       "description": "A perpetual calendar that corrects itself for months and leap years. Gold case, slate dial.",
@@ -86,6 +123,8 @@
       "id": "sovereign-skeleton",
       "name": "Sovereign Skeleton",
       "lineup": "luxury",
+      "type": "watch",
+      "technology": "mechanical",
       "price": 18750,
       "featured": true,
       "description": "An open-worked movement you can watch run. Every bridge is cut and polished by hand.",
@@ -99,6 +138,8 @@
       "id": "pulse-one",
       "name": "Pulse One",
       "lineup": "smart",
+      "type": "watch",
+      "technology": "smart",
       "price": 399,
       "featured": true,
       "description": "An everyday smartwatch with a bright round display, heart-rate tracking and a five-day battery.",
@@ -112,6 +153,8 @@
       "id": "pulse-pro-titanium",
       "name": "Pulse Pro Titanium",
       "lineup": "smart",
+      "type": "watch",
+      "technology": "smart",
       "price": 749,
       "featured": true,
       "description": "A titanium smartwatch with sapphire glass, GPS and a full set of health sensors.",
@@ -125,6 +168,8 @@
       "id": "nova-lite",
       "name": "Nova Lite",
       "lineup": "smart",
+      "type": "watch",
+      "technology": "smart",
       "price": 179,
       "featured": false,
       "description": "A light, slim smartwatch for steps, sleep and notifications at a friendly price.",
@@ -133,6 +178,51 @@
       "case": "38 mm, polymer",
       "water": "30 m",
       "image": "assets/img/watches/nova-lite.svg"
+    },
+    {
+      "id": "heritage-mantel-1952",
+      "name": "Heritage Mantel Clock 1952",
+      "lineup": "vintage",
+      "type": "clock",
+      "technology": "mechanical",
+      "price": 1180,
+      "featured": false,
+      "description": "A restored walnut mantel clock with a silvered dial and a warm chime. Serviced and tested in our workshop.",
+      "year": "1952",
+      "movement": "Manual wind, 8-day",
+      "case": "Walnut, 26 cm",
+      "water": "Indoor use",
+      "image": "assets/img/watches/heritage-mantel-1952.svg"
+    },
+    {
+      "id": "atelier-table-clock",
+      "name": "Atelier Table Clock",
+      "lineup": "luxury",
+      "type": "clock",
+      "technology": "quartz",
+      "price": 2200,
+      "featured": false,
+      "description": "A polished brass table clock with an ivory dial and slim gold hands. Quiet, accurate and made to sit on a desk or a shelf.",
+      "year": "2025",
+      "movement": "Quartz",
+      "case": "Polished brass, 14 cm",
+      "water": "Indoor use",
+      "image": "assets/img/watches/atelier-table-clock.svg"
+    },
+    {
+      "id": "nova-desk-clock",
+      "name": "Nova Desk Clock",
+      "lineup": "smart",
+      "type": "clock",
+      "technology": "smart",
+      "price": 149,
+      "featured": false,
+      "description": "A slim bedside clock with a soft light display, an alarm and a dock that charges your watch overnight.",
+      "year": "2026",
+      "movement": "Digital, Bluetooth",
+      "case": "Aluminium, 11 cm",
+      "water": "Indoor use",
+      "image": "assets/img/watches/nova-desk-clock.svg"
     }
   ]
 }
