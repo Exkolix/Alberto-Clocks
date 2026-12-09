@@ -36,7 +36,7 @@
 .collections-pin .wrap { width: 100%; }
 .collections .sub { color: var(--c-muted-dark); }
 .collections-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(1rem, 2vw, 1.75rem); margin: clamp(1.8rem, 4vh, 3rem) auto 0;
-  max-width: calc((var(--stage-h) - 285px) * .8 * 3 + 3.5rem); }
+  max-width: calc((var(--stage-h) - 235px) * .8 * 3 + 3.5rem); }
 .coll-card { display: block; }
 .coll-img { aspect-ratio: 4 / 5; overflow: hidden; background: var(--c-charcoal); border-radius: var(--radius); }
 .coll-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.1s var(--ease); }
