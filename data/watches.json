@@ -58,7 +58,7 @@
       "case": "37 mm, gold-plated",
       "water": "30 m",
       "image": "assets/img/watches/heritage-1962-chronograph.jpg",
-      "tint": "#a06b42"
+      "tint": "#926e51"
     },
     {
       "id": "aviator-mk-ii",
@@ -89,7 +89,7 @@
       "case": "34 mm, gold",
       "water": "Not rated",
       "image": "assets/img/watches/deco-dress-1938.jpg",
-      "tint": "#686048"
+      "tint": "#5d5643"
     },
     {
       "id": "monarch-tourbillon",
@@ -105,7 +105,7 @@
       "case": "40 mm, platinum",
       "water": "30 m",
       "image": "assets/img/watches/monarch-tourbillon.jpg",
-      "tint": "#917c4c"
+      "tint": "#806554"
     },
     {
       "id": "regent-perpetual",
@@ -121,7 +121,7 @@
       "case": "41 mm, rose gold",
       "water": "50 m",
       "image": "assets/img/watches/regent-perpetual.jpg",
-      "tint": "#683b19"
+      "tint": "#604027"
     },
     {
       "id": "sovereign-skeleton",
@@ -137,7 +137,7 @@
       "case": "39 mm, steel",
       "water": "30 m",
       "image": "assets/img/watches/sovereign-skeleton.jpg",
-      "tint": "#a28854"
+      "tint": "#9c8860"
     },
     {
       "id": "pulse-one",
@@ -153,7 +153,7 @@
       "case": "42 mm, aluminium",
       "water": "50 m",
       "image": "assets/img/watches/pulse-one.jpg",
-      "tint": "#436472"
+      "tint": "#4b5e61"
     },
     {
       "id": "pulse-pro-titanium",

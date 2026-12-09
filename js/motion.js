@@ -80,6 +80,7 @@ AW.motion = (function () {
 
   function updateScene() {
     var hdr = header ? header.offsetHeight : 64, i;
+    scene.t = null;
     if (reduced || !scene.pinned) {
       // phones, short screens, reduced motion: no animation at all, the section is simply there
       scene.head.style.opacity = ''; scene.head.style.transform = '';
@@ -90,6 +91,7 @@ AW.motion = (function () {
     var r = scene.el.getBoundingClientRect();
     var range = r.height - scene.pin.offsetHeight;
     var t = range > 0 ? clamp((hdr - r.top) / range) : 1;
+    scene.t = t;
     var on = t >= STEP;                         // heading fades in + cards slide up (CSS timing in home.css)
     scene.head.style.opacity = on ? 1 : 0;
     for (i = 0; i < scene.cards.length; i++) {
@@ -131,7 +133,8 @@ AW.motion = (function () {
       // video dims, then pauses (and plays again if you scroll back up)
       var p = Math.min(1, Math.max(0, y / (h * 0.55)));
       if (stage.dim) stage.dim.style.opacity = (p * 0.78).toFixed(3);
-      var done = p >= DIM_DONE, v = stage.video;
+      // desktop: keep playing until just before the heading and cards step in (STEP); phone: pause once dimmed
+      var done = (scene.t != null) ? scene.t >= STEP - 0.04 : p >= DIM_DONE, v = stage.video;
       if (v) {
         if (done && !v.paused) { v.pause(); stage.pausedByUs = true; }
         else if (!done && stage.pausedByUs) { stage.pausedByUs = false; var r = v.play(); if (r && r.catch) r.catch(function () {}); }
