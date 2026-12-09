@@ -5,7 +5,7 @@
 /* ---------- Stage: ONE video behind the hero and the collections ---------- */
 .stage { position: relative; background: var(--c-black); --stage-h: max(540px, calc(100svh - var(--header-h))); }
 .stage-media { position: sticky; top: var(--header-h); height: var(--stage-h); margin-bottom: calc(var(--stage-h) * -1); overflow: hidden; z-index: 0; }
-.hero-poster { position: absolute; inset: 0; background: url('../assets/img/misc/hero-poster.svg') center / cover no-repeat; }
+.hero-poster { position: absolute; inset: 0; background: url('../assets/img/misc/hero-poster.jpg') center / cover no-repeat; }
 .hero-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.2s var(--ease); }
 .hero-video.is-playing { opacity: 1; }
 .hero-overlay { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.6) 0%, rgba(0,0,0,.38) 45%, rgba(0,0,0,.82) 100%); }
@@ -119,7 +119,7 @@
 
 /* ---------- 5. Window (transparent section; background stays put while page scrolls) ---------- */
 .window { position: relative; height: clamp(320px, 75vh, 780px); clip-path: inset(0); background: var(--c-black); }
-.window-bg { position: fixed; inset: 0; background: linear-gradient(rgba(0,0,0,.18), rgba(0,0,0,.18)), url('../assets/img/misc/backdrop.svg') center / cover no-repeat; }
+.window-bg { position: fixed; inset: 0; background: linear-gradient(rgba(0,0,0,.18), rgba(0,0,0,.18)), url('../assets/img/misc/backdrop.jpg') center / cover no-repeat; }
 
 /* deepest black: used by Services and Gallery so the photo colours stand out */
 .section--deep { background: #050505; color: var(--c-white); }

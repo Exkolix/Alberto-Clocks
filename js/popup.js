@@ -22,6 +22,8 @@ AW.popup = (function () {
       $('#wmCase').text(w.case);
       $('#wmWater').text(w.water);
       $('.wm-cta span').text('Enquire about this ' + (w.type === 'clock' ? 'clock' : 'watch'));
+      var m = document.getElementById('watchModal');
+      if (w.tint) m.style.setProperty('--wm-tint', w.tint); else m.style.removeProperty('--wm-tint');   // popup takes a soft colour from the photo
       modal = modal || new bootstrap.Modal(document.getElementById('watchModal'));
       modal.show();
     });

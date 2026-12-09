@@ -180,7 +180,7 @@
 .wm-cap { position: absolute; left: 1.4rem; bottom: 1.2rem; z-index: 1; display: flex; align-items: center; gap: .6rem; font-size: .6rem; font-weight: 500; letter-spacing: .22em; text-transform: uppercase; color: var(--c-muted-dark); }
 .wm-dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--c-gold); flex: none; }
 
-.wm-body { padding: clamp(1.6rem, 3.2vw, 2.8rem); display: flex; flex-direction: column; justify-content: center; min-width: 0; background: #0D0D0D; }
+.wm-body { padding: clamp(1.6rem, 3.2vw, 2.8rem); display: flex; flex-direction: column; justify-content: center; min-width: 0; background: color-mix(in srgb, var(--wm-tint, #0D0D0D) 15%, #0A0A0A); transition: background .5s var(--ease); }
 .wm-top { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding-right: 2rem; }
 .wm-line { font-size: .62rem; font-weight: 500; letter-spacing: .26em; text-transform: uppercase; color: var(--c-gold); }
 .wm-ref { font-size: .58rem; letter-spacing: .2em; text-transform: uppercase; color: var(--c-muted-dark); white-space: nowrap; }
@@ -189,7 +189,7 @@
 .wm-price span { font-size: .6rem; font-weight: 500; letter-spacing: .22em; text-transform: uppercase; color: var(--c-muted-dark); }
 .wm-price b { color: var(--c-gold); font-weight: 500; font-size: 1.2rem; letter-spacing: .08em; }
 .wm-desc { margin: 1.3rem 0 1.6rem; color: var(--c-muted-dark); font-size: .9rem; line-height: 1.75; }
-.wm-specs { display: grid; grid-template-columns: 1fr 1fr; gap: 1.3rem 1.4rem; margin: 0 0 1.8rem; padding: 1.4rem; background: #171717; border-radius: var(--radius); }
+.wm-specs { display: grid; grid-template-columns: 1fr 1fr; gap: 1.3rem 1.4rem; margin: 0 0 1.8rem; padding: 1.4rem; background: color-mix(in srgb, var(--wm-tint, #171717) 14%, #111); border-radius: var(--radius); }
 .wm-specs dt { font-size: .58rem; letter-spacing: .22em; text-transform: uppercase; color: var(--c-muted-dark); font-weight: 500; }
 .wm-specs dd { margin: .35rem 0 0; font-size: .9rem; }
 .wm-cta { display: flex; justify-content: center; align-items: center; gap: .9rem; padding: 1.05rem 1.4rem; border: 1px solid var(--c-gold); border-radius: var(--radius); color: var(--c-gold); font-size: .68rem; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; transition: background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease); }

@@ -57,7 +57,8 @@
       "movement": "Manual wind",
       "case": "37 mm, gold-plated",
       "water": "30 m",
-      "image": "assets/img/watches/heritage-1962-chronograph.svg"
+      "image": "assets/img/watches/heritage-1962-chronograph.jpg",
+      "tint": "#a06b42"
     },
     {
       "id": "aviator-mk-ii",
@@ -87,7 +88,8 @@
       "movement": "Manual wind",
       "case": "34 mm, gold",
       "water": "Not rated",
-      "image": "assets/img/watches/deco-dress-1938.svg"
+      "image": "assets/img/watches/deco-dress-1938.jpg",
+      "tint": "#686048"
     },
     {
       "id": "monarch-tourbillon",
@@ -102,7 +104,8 @@
       "movement": "Manual wind tourbillon",
       "case": "40 mm, platinum",
       "water": "30 m",
-      "image": "assets/img/watches/monarch-tourbillon.svg"
+      "image": "assets/img/watches/monarch-tourbillon.jpg",
+      "tint": "#917c4c"
     },
     {
       "id": "regent-perpetual",
@@ -117,7 +120,8 @@
       "movement": "Automatic",
       "case": "41 mm, rose gold",
       "water": "50 m",
-      "image": "assets/img/watches/regent-perpetual.svg"
+      "image": "assets/img/watches/regent-perpetual.jpg",
+      "tint": "#683b19"
     },
     {
       "id": "sovereign-skeleton",
@@ -132,7 +136,8 @@
       "movement": "Manual wind",
       "case": "39 mm, steel",
       "water": "30 m",
-      "image": "assets/img/watches/sovereign-skeleton.svg"
+      "image": "assets/img/watches/sovereign-skeleton.jpg",
+      "tint": "#a28854"
     },
     {
       "id": "pulse-one",
@@ -147,7 +152,8 @@
       "movement": "Digital, Bluetooth",
       "case": "42 mm, aluminium",
       "water": "50 m",
-      "image": "assets/img/watches/pulse-one.svg"
+      "image": "assets/img/watches/pulse-one.jpg",
+      "tint": "#436472"
     },
     {
       "id": "pulse-pro-titanium",
@@ -162,7 +168,8 @@
       "movement": "Digital, GPS",
       "case": "44 mm, titanium",
       "water": "100 m",
-      "image": "assets/img/watches/pulse-pro-titanium.svg"
+      "image": "assets/img/watches/pulse-pro-titanium.jpg",
+      "tint": "#5a5a3c"
     },
     {
       "id": "nova-lite",
