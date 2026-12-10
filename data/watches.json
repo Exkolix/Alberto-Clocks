@@ -73,7 +73,8 @@
       "movement": "Manual wind",
       "case": "38 mm, steel",
       "water": "50 m",
-      "image": "assets/img/watches/aviator-mk-ii.svg"
+      "image": "assets/img/watches/aviator-mk-ii.jpg",
+      "tint": "#5a6240"
     },
     {
       "id": "deco-dress-1938",

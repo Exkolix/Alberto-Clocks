@@ -96,8 +96,8 @@ AW.motion = (function () {
     scene.head.style.opacity = on ? 1 : 0;
     for (i = 0; i < scene.cards.length; i++) {
       var c = scene.cards[i];
-      c.style.opacity = on ? 1 : 0;            // fade in one after the other (delays in home.css)
-      c.style.transform = 'translate3d(0,' + (on ? 0 : Math.min(scene.cardDrop, 60)) + 'px,0)';
+      c.style.opacity = 1;                      // no fade on the cards: each is below the pin until it slides up
+      c.style.transform = 'translate3d(0,' + (on ? 0 : scene.cardDrop) + 'px,0)';
       c.style.pointerEvents = on ? 'auto' : 'none';
     }
   }

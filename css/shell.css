@@ -99,6 +99,9 @@
   /* the entries (links, photo tiles) arrive one after another: a soft fade with a small drop, long ease-out */
   .menu-item.is-open > .menu-sub .menu-sub-inner a { --base: .3s; animation: subDown .9s var(--ease-out) calc(var(--base) + var(--k, 0) * 70ms) both; }   /* first open: after the panel has extended */
   .menu.is-switching .menu-item.is-open > .menu-sub .menu-sub-inner a { --base: .06s; }
+  /* Collections tiles fade in one after the other, left to right: Luxury (left, tall), then Vintage, then Smart */
+  .menu-item.is-open > .menu-sub .menu-sub-inner a.tile { animation-duration: 1.2s; animation-delay: calc(var(--base) + var(--t, 0) * 300ms); }
+  a.tile[href*="luxury"] { --t: 0; } a.tile[href*="vintage"] { --t: 1; } a.tile[href*="smart"] { --t: 2; }
   .menu-sub-inner { padding: 6.5rem clamp(1.5rem, 3vw, 3rem) 2rem; }
   .menu-links a { font-size: 1.15rem; font-weight: 300; }
 }
