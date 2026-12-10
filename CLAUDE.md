@@ -43,10 +43,9 @@ Photo goal: real photos should bring colour in some places (Collections, Service
 
 - **Real photos (Dec 9):** 27 compressed JPGs placed (gallery g1-g12, 7 watch products, 3 collections, workshop, repair, servicing, hero poster, backdrop; 50-200 KB each). Dec 10: 3 clocks, nova-lite, monarch (navy dial), deco (silver pocket) now AI photos; Home collection cards are big and square-cornered (still slide up). The hamburger menu Collections tiles fade in one after the other, Luxury then Vintage then Smart (`--t` in `css/shell.css`; `menu.js` already uses inline `--k`). Aviator, Appraisal, Retail and the window backdrop are AI photos now. Unused: night-building photo. Popup colour: each watch in `data/watches.json` has a `tint` hex; `js/popup.js` sets `--wm-tint` and `css/shell.css` mixes it (~15%) into `.wm-body`/`.wm-specs`. No tint = plain black.
 
-## Pending
-- Menu check on phone; phone and Firefox/Edge visual checks; real `hero.mp4`; real photos (one batch swap); Services photos (undecided).
-- All screens are built. Gallery still uses placeholder art and looks bland until real/AI photos arrive (Obash will adjust later). Visitor counter is browser-only by decision (Nov 28, `js/shell.js`): starts at 0, +1 per real visit (reload and extra tabs do not count, returning after 30 min away does), stored under `aw_visits_v2`. No shared/online counter.
-- Reports, diagrams, ReadMe.doc, demo video, final zip.
+## Pending (full detail in `docs/HANDOFF.md`, read it next)
+- Submission cleanup, report, diagrams, ReadMe.doc, demo video, zip. Phone and Firefox/Edge/Safari checks; menu check on phone.
+- All screens and photos are done. Visitor counter is browser-only by decision (Nov 28, `js/shell.js`): starts at 0, +1 per real visit (reload and extra tabs do not count, returning after 30 min away does), stored under `aw_visits_v2`. No shared/online counter.
 
 ## Team and ownership
 Obash owns tokens, shell, all JS, Home, `css/tokens|base|shell|components|home.css`, `data/`. Two teammates (HTML/CSS only; reliability unknown): **A** Products, Price List, popup content; **B** Gallery, About, Store Locator + Contact, Support, Technology, Site Map. Each screen = `views/<name>.html` + `css/<name>.css`, one owner per file. Start from `views/_template.html`. Read `docs/TEAM-GUIDE.md` (setup, hooks, status board, schedule) and `docs/GALLERY-BRIEF.md`. Git test: `team.txt`.
