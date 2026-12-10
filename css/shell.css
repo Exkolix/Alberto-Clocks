@@ -45,8 +45,7 @@
 .menu { position: fixed; inset: 0; z-index: var(--z-menu); visibility: hidden; transition: visibility 0s linear .5s; }
 .menu.is-open { visibility: visible; transition-delay: 0s; }
 .menu-backdrop {
-  position: absolute; inset: 0; background: rgba(0, 0, 0, .55);
-  -webkit-backdrop-filter: blur(7px); backdrop-filter: blur(7px);
+  position: absolute; inset: 0; background: rgba(0, 0, 0, .72);   /* no blur: blurring the live page (video) made the menu laggy */
   opacity: 0; transition: opacity .5s var(--ease);
 }
 .menu.is-open .menu-backdrop { opacity: 1; }
@@ -116,7 +115,7 @@
 .tile img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease); }
 .tile span {
   position: absolute; left: .5rem; right: .5rem; bottom: .5rem; padding: .55rem .5rem; text-align: center; border-radius: 4px;
-  background: rgba(11, 11, 11, .62); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  background: rgba(11, 11, 11, .7);
   color: var(--c-white); font-size: .72rem; font-weight: 500; letter-spacing: .14em; text-transform: uppercase;
   transition: background var(--dur-fast), color var(--dur-fast);
 }
