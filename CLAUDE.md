@@ -41,7 +41,7 @@ Photo goal: real photos should bring colour in some places (Collections, Service
 - Motion lives in `js/motion.js` (reveals, parallax, stage, scene, header progress line). Respects reduced motion.
 - Removed by decision: Sport & Dive collection (and its watches).
 
-- **Real photos (Dec 9):** 27 compressed JPGs placed (gallery g1-g12, 7 watch products, 3 collections, workshop, repair, servicing, hero poster, backdrop; 50-200 KB each). Still SVG placeholders: aviator-mk-ii, nova-lite, 3 clocks, Appraisal, Retail. Popup colour: each watch in `data/watches.json` has a `tint` hex; `js/popup.js` sets `--wm-tint` and `css/shell.css` mixes it (~15%) into `.wm-body`/`.wm-specs`. No tint = plain black.
+- **Real photos (Dec 9):** 27 compressed JPGs placed (gallery g1-g12, 7 watch products, 3 collections, workshop, repair, servicing, hero poster, backdrop; 50-200 KB each). Dec 10: 3 clocks, nova-lite, monarch (navy dial), deco (silver pocket) now AI photos; Home collection cards are big, square-cornered, fade in one after the other (delays in `css/home.css`). Still SVG placeholders: aviator-mk-ii, Appraisal, Retail. Popup colour: each watch in `data/watches.json` has a `tint` hex; `js/popup.js` sets `--wm-tint` and `css/shell.css` mixes it (~15%) into `.wm-body`/`.wm-specs`. No tint = plain black.
 
 ## Pending
 - Menu check on phone; phone and Firefox/Edge visual checks; real `hero.mp4`; real photos (one batch swap); Services photos (undecided).
